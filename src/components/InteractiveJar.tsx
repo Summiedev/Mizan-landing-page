@@ -546,12 +546,17 @@ export default function InteractiveJar() {
               ))}
             </AnimatePresence>
 
-            {/* The Outer Ceramic Jar Shape using highly custom SVG and gradients */}
-            {/* Drop-shadow lives on this wrapper (not the svg itself) — applying a CSS filter
-                directly to an svg that also contains a clipPath causes jagged/zigzag edges on
-                mobile WebKit browsers. Wrapping it keeps the same visual shadow without the bug. */}
-            <div className="w-full h-full drop-shadow-xl">
-            <svg viewBox="0 0 300 400" className="w-full h-full select-none">
+            {/* Keep the shadow separate from the detailed SVG. Filtering the SVG or its wrapper
+                causes mobile browsers to rasterize and resample it during scroll. */}
+            <div
+              aria-hidden="true"
+              className="absolute left-[15%] right-[15%] bottom-[8%] h-[9%] rounded-full bg-coffee/25 blur-xl pointer-events-none"
+            />
+            <svg
+              viewBox="0 0 300 400"
+              className="relative w-full h-full select-none"
+              shapeRendering="geometricPrecision"
+            >
               <defs>
                 {/* Clay Material Gradient */}
                 <linearGradient id="clay-grad" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -701,7 +706,6 @@ export default function InteractiveJar() {
                 <circle cx="256" cy="256" r="18" fill="#dfba6b" stroke="none"/>
               </g>
             </svg>
-            </div>
 
             {/* Soft ambient ripple blur behind the jar */}
             <AnimatePresence>
