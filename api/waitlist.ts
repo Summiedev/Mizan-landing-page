@@ -44,7 +44,7 @@ function welcomeEmailHtml(): string {
                 </p>
                 <p style="font-family:Helvetica,Arial,sans-serif;font-size:15px;line-height:1.7;color:#523A2E;margin:0 0 28px 0;">
                   Mizan is a gentle daily companion for tracking your private
-                  acts of charity, kindness, and remembrance — small drops that
+                  acts of charity, kindness, and remembrance: small drops that
                   become, in time, an ocean. We're building it with care, and
                   we'll write to you the moment it's ready for your hands.
                 </p>
@@ -90,7 +90,7 @@ export default async function handler(req: Request): Promise<Response> {
   const RESEND_API_KEY = process.env.RESEND_API_KEY;
   const RESEND_FROM_EMAIL = process.env.RESEND_FROM_EMAIL || 'Mizan <onboarding@resend.dev>';
 
-  // If Resend isn't configured yet, don't fail the signup — just acknowledge it.
+  // If Resend isn't configured yet, don't fail the signup; just acknowledge it.
   // (The visitor's email is still saved locally in their browser via localStorage.)
   if (!RESEND_API_KEY) {
     return new Response(
@@ -103,8 +103,8 @@ export default async function handler(req: Request): Promise<Response> {
   }
 
   try {
-    // 1. Store as a global Contact in your Resend account — no Audience/Segment
-    //    ID needed. Shows up in Dashboard -> Audience -> Contacts.
+    // 1. Store as a global Contact in your Resend account (no Audience/Segment
+    //    ID needed). Shows up in Dashboard -> Audience -> Contacts.
     const contactRes = await fetch(`${RESEND_API_URL}/contacts`, {
       method: 'POST',
       headers: {
@@ -121,7 +121,7 @@ export default async function handler(req: Request): Promise<Response> {
     });
 
     // A repeat signup (contact already exists) shouldn't error out the user's
-    // experience — Resend returns a 4xx for duplicates in that case.
+    // experience; Resend returns a 4xx for duplicates in that case.
     if (!contactRes.ok && contactRes.status !== 409) {
       const errText = await contactRes.text();
       console.error('Resend contact store failed:', errText);

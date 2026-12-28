@@ -21,7 +21,7 @@ export const versesAndHadiths: VerseOrHadith[] = [
   {
     text: "إِنَّ الْمُصَّدِّقِينَ وَالْمُصَّدِّقَاتِ وَأَقْرَضُوا اللَّهَ قَرْضًا حَسَنًا يُضَاعَفُ لَهُمْ وَلَهُمْ أَجْرٌ كَرِيمٌ",
     reference: "Surah Al-Hadid, 18",
-    translation: "Indeed, the men who practice charity and the women who practice charity and [they who] have loaned Allah a goodly loan—it will be multiplied for them, and they will have a noble reward.",
+    translation: "Indeed, the men who practice charity and the women who practice charity and [they who] have loaned Allah a goodly loan: it will be multiplied for them, and they will have a noble reward.",
     type: 'quran'
   },
   {
@@ -79,15 +79,15 @@ export const corePhilosophy = {
   pillars: [
     {
       title: "Silent Devotion",
-      description: "Cultivate an interior life. Mizan is designed to be a private ledger of your small daily acts of charity. No social sharing buttons, no public feeds. Just a quiet, personal space for sincerity."
+      description: "A private ledger for your small daily acts of charity. No feeds, no sharing, just sincerity."
     },
     {
       title: "Consistent Drops",
-      description: "A single drop of water, over years, hollows out stone. Generosity is a muscle. By giving even a single cent, a smile, or a moment of help daily, you reshape your heart and build a lasting habit."
+      description: "A single drop hollows stone over time. A coin, a smile, a hand: small daily giving reshapes the heart."
     },
     {
-      title: "Sacred Rythms",
-      description: "Integrate giving into your daily acts of worship. Receive gentle prompts during blessed hours—at Fajr before the world wakes, on Jumu'ah afternoons, or during the special days of the Islamic calendar."
+      title: "Sacred Rhythms",
+      description: "Gentle prompts woven into the blessed hours: Fajr, Jumu'ah afternoons, Ramadan and the sacred days."
     }
   ]
 };
