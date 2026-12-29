@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import type { FormEvent } from 'react';
+import type { FormEvent, MouseEvent } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import {
   ArrowDown,
   ArrowRight,
   ArrowUp,
+  ArrowUpRight,
   Check,
   ChevronDown,
   Heart,
@@ -40,6 +41,12 @@ const MOMENTS = [
 ];
 
 const EASE = [0.16, 1, 0.3, 1] as const;
+
+/**
+ * Google Drive link to the signed Android build (APK).
+ * Replace this with the shared Drive link once the build is uploaded.
+ */
+const APK_DOWNLOAD_URL = 'https://drive.google.com/file/d/1o0h9M8iPdAY4qDW2yn3vNh6SbsXsy_EK/view?usp=drive_link';
 
 /* ------------------------------------------------------------------ */
 /* Header                                                              */
@@ -269,6 +276,36 @@ function HeroPreview() {
 /* ------------------------------------------------------------------ */
 
 function Hero() {
+  const [showDownloadNotice, setShowDownloadNotice] = useState(false);
+  const cancelDownloadRef = useRef<HTMLAnchorElement>(null);
+
+  const requestDownload = (e: MouseEvent<HTMLAnchorElement>) => {
+    // Keep the link's native behaviour (new tab, middle click, etc.); only add
+    // the notice for plain left clicks.
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    setShowDownloadNotice(true);
+  };
+
+  useEffect(() => {
+    if (!showDownloadNotice) return;
+
+    // Lock the page while the notice is open, and give focus to its actions.
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    cancelDownloadRef.current?.focus();
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setShowDownloadNotice(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [showDownloadNotice]);
+
   return (
     <section id="hero" className="relative overflow-x-clip pb-16 pt-10 sm:pt-14 lg:pb-24 lg:pt-20">
       {/* One soft light source, kept still. */}
@@ -326,7 +363,10 @@ function Hero() {
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
             <a
-              href="#jar"
+              href={APK_DOWNLOAD_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={requestDownload}
               className="inline-flex min-h-12 items-center gap-2 text-sm font-medium text-walnut underline decoration-bronze/70 underline-offset-[6px] transition-colors hover:text-terracotta hover:decoration-terracotta"
             >
               Try the jar
@@ -353,6 +393,69 @@ function Hero() {
           <HeroPreview />
         </motion.div>
       </div>
+
+      <AnimatePresence>
+        {showDownloadNotice && (
+          <motion.div
+            key="download-notice"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.18 }}
+            className="fixed inset-0 z-[90] flex items-center justify-center bg-night/45 px-4 backdrop-blur-[2px]"
+            onClick={() => setShowDownloadNotice(false)}
+          >
+            <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="download-notice-title"
+              aria-describedby="download-notice-body"
+              initial={{ opacity: 0, y: 14, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 8, scale: 0.99 }}
+              transition={{ duration: 0.26, ease: EASE }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative w-full max-w-[420px] rounded-3xl border border-sand bg-parchment p-6 shadow-tactile-deep sm:p-8"
+            >
+              <span
+                aria-hidden="true"
+                className="grid h-11 w-11 place-items-center rounded-full bg-linen text-terracotta"
+              >
+                <ArrowUpRight className="h-5 w-5" />
+              </span>
+              <h2
+                id="download-notice-title"
+                className="mt-5 font-serif text-[26px] leading-tight text-walnut"
+              >
+                You’re leaving Mizan
+              </h2>
+              <p id="download-notice-body" className="mt-2.5 text-[15px] leading-relaxed text-coffee">
+                The Android app lives in Google Drive. We’ll open a new tab where you can download it.
+              </p>
+              <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+                <button
+                  ref={cancelDownloadRef}
+                  type="button"
+                  onClick={() => setShowDownloadNotice(false)}
+                  className="inline-flex min-h-11 items-center justify-center rounded-full border border-sand px-5 text-sm font-medium text-coffee transition-colors hover:border-bronze hover:text-walnut"
+                >
+                  Stay here
+                </button>
+                <a
+                  href={APK_DOWNLOAD_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setShowDownloadNotice(false)}
+                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-walnut px-5 text-sm font-medium text-ivory transition-colors hover:bg-terracotta"
+                >
+                  Continue to Drive
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </a>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }
